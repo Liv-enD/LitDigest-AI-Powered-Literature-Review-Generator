@@ -1,0 +1,7 @@
+streamlit
+arxiv
+pdfkit
+python-dotenv
+crewai
+crewai[tools]
+requests

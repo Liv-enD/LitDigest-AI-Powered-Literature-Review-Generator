@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Explanation: LitDigest</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            background-color: #f0f2f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 2em 3em;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #1E3A8A;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+        h1 {
+            font-size: 2.8em;
+            text-align: center;
+            border-bottom: 3px solid #1E3A8A;
+        }
+        h2 {
+            font-size: 2em;
+            margin-top: 1.5em;
+        }
+        h3 {
+            font-size: 1.5em;
+            border-bottom-style: dashed;
+            color: #2563EB;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 1.5em;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.95em;
+        }
+        code {
+            font-family: "Fira Code", "Courier New", monospace;
+        }
+        .analogy {
+            background-color: #eef2ff;
+            border-left: 5px solid #4f46e5;
+            padding: 1.5em;
+            margin: 1.5em 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+        strong {
+            color: #1D4ED8;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 2em 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📚 Code Deconstructed: LitDigest</h1>
+        <p>Hello! This page provides a detailed walkthrough of the <strong>LitDigest</strong> Python script. We'll break it down piece by piece, using simple terms and analogies to make everything crystal clear.</p>
+        <div class="analogy">
+            <p>Think of this entire script as a recipe for a smart kitchen assistant. The recipe has several parts: gathering ingredients, preparing the tools, defining mini-recipes for specific tasks, and finally, the main steps to follow when someone places an order.</p>
+        </div>
+
+        <hr>
+
+        <h2>The Blueprint: Importing Tools 🧰</h2>
+        <p>These are the first lines of your code. Think of this section as gathering all the specialized tools and assistants you'll need from your workshop before you start building anything.</p>
+        <pre><code>import streamlit as st
+import arxiv
+import requests
+import os
+import time
+import pdfkit
+from dotenv import load_dotenv</code></pre>
+        <ul>
+            <li><code>import streamlit as st</code>: You're hiring a "Web Page Builder" named <strong>Streamlit</strong>. It's an expert at quickly creating interactive web apps. To save time, you give it a short nickname, <code>st</code>. Whenever you see <code>st.</code> in the code, it means you're giving an instruction to this web page builder.</li>
+            <li><code>import arxiv</code>: You're hiring a "University Librarian" who knows everything about the <strong>arXiv</strong> online library of scientific papers. This assistant's only job is to find papers for you.</li>
+            <li><code>import requests</code>: You're hiring a "Messenger." This assistant's job is to send messages (requests) to other services over the internet and bring back their replies. Here, its main job is to talk to your local AI model.</li>
+            <li><code>import os</code>: You're hiring a "File Cabinet Manager." This assistant knows how to work with the computer's file system—creating, deleting, and finding files and folders. <code>os</code> stands for Operating System.</li>
+            <li><code>import time</code>: You're hiring a "Timekeeper." This assistant can tell you the current time or make the program pause for a bit.</li>
+            <li><code>import pdfkit</code>: You're hiring a "PDF Printer." This specialist takes a web page (written in HTML) and perfectly converts it into a PDF document.</li>
+            <li><code>from dotenv import load_dotenv</code>: You're hiring a "Secret Keeper." This assistant's job is to look for a special file named <code>.env</code>, read any secret information inside (like API keys), and load it into the program's memory.</li>
+        </ul>
+
+        <hr>
+
+        <h2>Setting the Stage: Configuration and Page Setup 🎭</h2>
+        <p>Now that you have your tools, you need to set up your workspace.</p>
+        <pre><code># --- Configuration ---
+load_dotenv()
+
+# --- Page Setup ---
+st.set_page_config(
+    page_title="LitDigest",
+    page_icon="📚",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)</code></pre>
+        <ul>
+            <li><code>load_dotenv()</code>: You tell your "Secret Keeper" to do its job right at the start.</li>
+            <li><code>st.set_page_config(...)</code>: This is your first instruction to the "Web Page Builder" (<code>st</code>). You're giving it the initial setup for your entire webpage.
+                <div class="analogy">
+                    <p>It's like telling an artist the basic properties of their canvas <em>before</em> they start painting: the title of the painting, a little icon for the corner, and instructions to use the whole canvas (`wide`) and to keep the paint palette (`sidebar`) open from the start.</p>
+                </div>
+            </li>
+        </ul>
+        
+        <hr>
+
+        <h2>Dressing Up the App: Custom CSS 🎨</h2>
+        <p>Your web page has a default look, but you want it to be stylish. This section is like giving your "Web Page Builder" a detailed set of fashion rules.</p>
+        <pre><code>st.markdown("""
+&lt;style&gt;
+    /* ... all the CSS rules ... */
+&lt;/style&gt;
+""", unsafe_allow_html=True)</code></pre>
+        <ul>
+            <li><code>st.markdown(...)</code>: The <code>markdown</code> command is a secret door to inject raw web code (HTML/CSS).</li>
+            <li><code>&lt;style&gt; ... &lt;/style&gt;</code>: This is CSS, the language that describes how web pages should look (colors, fonts, sizes).</li>
+            <li><code>unsafe_allow_html=True</code>: This is a safety switch. You're telling Streamlit, "I know what I'm doing; please render this custom styling I wrote."</li>
+        </ul>
+
+        <hr>
+
+        <h2>The Specialist Workers: Helper Functions 🧑‍🔧</h2>
+        <p>A function is a reusable set of instructions for a specific task. Think of them as mini-recipes that your main recipe can call upon.</p>
+        
+        <h3>Function 1: <code>search_arxiv</code> - The Librarian</h3>
+        <pre><code>def search_arxiv(query, max_results=20, sort_by=arxiv.SortCriterion.Relevance, year_range=(2010, 2025)):
+    # ... function code ...</code></pre>
+        <p><strong>What it does</strong>: This function's job is to search the arXiv library for papers.</p>
+        <p><strong>The Ingredients (Parameters)</strong>: It needs a <code>query</code> (topic), <code>max_results</code> (how many papers), <code>sort_by</code> (how to sort), and a <code>year_range</code> to filter.</p>
+        <p><strong>Under the Hood</strong>: It constructs a special search query string that includes the date filter. It then uses a <code>try...except</code> block, which is a safety net.</p>
+        <div class="analogy">
+            <p>The <code>try...except</code> block is like having a Plan A and a Plan B. <strong>Plan A</strong> (the <code>try</code> part) is to perform the search. If something goes wrong—like the internet connection is lost—the program doesn't crash. It switches to <strong>Plan B</strong> (the <code>except</code> part), which is to show a friendly error message and return an empty list.</p>
+        </div>
+        
+        <h3>Function 2: <code>generate_literature_review</code> - The AI Research Writer</h3>
+        <pre><code>def generate_literature_review(papers, model_name="qwen2.5:0.5b", review_style="Comprehensive", ...):
+    # ... function code ...</code></pre>
+        <p><strong>What it does</strong>: This is the core AI function. It takes a list of papers and asks a local Large Language Model (LLM) to write a review.</p>
+        <p><strong>The Ingredients</strong>: It needs the <code>papers</code>, the AI <code>model_name</code>, the <code>review_style</code>, optional <code>focus_keywords</code>, and <code>temperature</code> (a "creativity" knob for the AI).</p>
+        <p><strong>Under the Hood</strong>:</p>
+        <ol>
+            <li><strong>Build a Prompt</strong>: It assembles a giant piece of text (the "prompt") to send to the AI. This text includes detailed instructions based on the chosen style, any focus keywords, and a formatted list of all the papers and their summaries.</li>
+            <li><strong>Talk to the AI</strong>: It uses the "Messenger" (<code>requests</code>) to send this prompt to the address of your local AI model (<code>http://localhost:11434/api/generate</code>).</li>
+            <li><strong>Safety Net</strong>: It uses another <code>try...except</code> block. If it can't connect to the AI (e.g., the Ollama application isn't running), it will show an error instead of crashing.</li>
+        </ol>
+
+        <h3>Function 3: <code>create_pdf_report</code> - The PDF Publisher</h3>
+        <pre><code>def create_pdf_report(review_text, query, custom_title="", include_summaries=False, papers=[]):
+    # ... function code ...</code></pre>
+        <p><strong>What it does</strong>: Takes the generated review text and creates a beautiful PDF file.</p>
+        <p><strong>Under the Hood</strong>:</p>
+        <ol>
+            <li><strong>Build a Web Page in Memory</strong>: It doesn't write a PDF directly. Instead, it constructs a string of HTML code, complete with styling, that represents the final report.</li>
+            <li><strong>Print to PDF</strong>: It hands this HTML string to our "PDF Printer" (<code>pdfkit</code>), which reads the HTML/CSS and outputs a professional-looking PDF file.</li>
+            <li><strong>Safety Net</strong>: A final <code>try...except</code> block handles cases where the PDF printing tool isn't installed correctly on the computer.</li>
+        </ol>
+        
+        <hr>
+
+        <h2>The Main Show: Application UI and Logic 🎬</h2>
+        <p>This is the part of the script that runs from top to bottom. It's where you arrange the UI elements and define what happens when the user interacts with them.</p>
+        <pre><code># --- Sidebar Controls ---
+with st.sidebar:
+    # ... all the st.slider, st.selectbox, etc. ...
+
+# --- Main Body Controls ---
+search_query = st.text_input(...)
+if st.button("✨ Generate Review"):
+    # ... main logic ...</code></pre>
+        <ul>
+            <li><code>with st.sidebar:</code>: This command tells the "Web Page Builder" to place all the UI elements inside this block into the sidebar panel.</li>
+            <li><code>if st.button(...)</code>: This is the main trigger. The code inside this <code>if</code> block <strong>only runs</strong> when the user clicks the "Generate Review" button.</li>
+            <li><strong>Inside the Button Logic</strong>:
+                <div class="analogy">
+                    <p>Think of <code>st.session_state</code> as the <strong>app's short-term memory</strong> or a whiteboard. When the librarian finds papers, it writes them on this whiteboard (<code>st.session_state['papers']</code>). When the AI writer finishes the review, it also writes it on the whiteboard (<code>st.session_state['review']</code>). This way, the app remembers the results between actions.</p>
+                </div>
+                The code first clears any old results from this "whiteboard." Then, it calls the specialist worker functions one by one, showing a "spinner" message while they work, and stores their results on the whiteboard.
+            </li>
+        </ul>
+
+        <hr>
+
+        <h2>Showing the Goods: Displaying the Results 🎁</h2>
+        <p>This part of the code constantly checks the "whiteboard" (<code>st.session_state</code>). If it finds results there, it displays them.</p>
+        <pre><code>if 'review' in st.session_state:
+    # ... display the review and download button ...
+
+if 'papers' in st.session_state:
+    # ... display the list of papers in expanders ...</code></pre>
+        <ul>
+            <li><strong>Display and Download</strong>: If a review exists, it's shown on the page. The script then calls the `create_pdf_report` function to generate the PDF. A download button is created, and importantly, the temporary PDF file on the server is deleted with <code>os.remove()</code> to keep things tidy.</li>
+            <li><strong>List Papers</strong>: If papers exist, the code loops through them and creates an <code>st.expander</code> for each one—a neat, clickable folder that reveals the paper's details.</li>
+        </ul>
+        
+        <hr>
+
+        <h2>Conclusion</h2>
+        <p>And that's it! You've built a complete, sophisticated workflow: gathering user input from a custom-styled web page, fetching data from an external API (arXiv), processing that data with a powerful local AI, and generating a professional, downloadable report as the final output. I hope this detailed walkthrough helps you see how all the pieces of your excellent application fit together! Well done!</p>
+    </div>
+
+</body>
+</html>
